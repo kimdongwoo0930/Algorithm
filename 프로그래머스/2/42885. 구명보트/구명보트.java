@@ -12,42 +12,19 @@ import java.util.*;
 
 class Solution {
     public int solution(int[] people, int limit) {
-        int answer = 0;
-        
-        List<Integer> peopleList = getPeopleList(people);
-        
-        // 내림차순까지 해야함
-        Collections.sort(peopleList,Collections.reverseOrder());
-        
+        Arrays.sort(people);
+
         int f = 0;
-        int b = peopleList.size() - 1;
-        
-        while(true){
-            // f를 꺼내 맨뒤에 있는 숫자랑 더해서 limit이 넘는지 확인 
-            int num = peopleList.get(f)+peopleList.get(b);
-            if(num > limit){
-                // f만 올리고 +1
-                f++; answer++;
-            }
-            else{
-                // 둘다 올리고 + 1
-                f++; b--; answer++;
-            }
-            if(f > b) break;
+        int b = people.length - 1;
+        int boats = 0;
+
+        while (f <= b) {
+            if (people[f] + people[b] <= limit) f++;
+            // 무거운 사람은 항상 탄다
+            b--;
+            boats++;
         }
-        
-        
-        return answer;
-    }
-    
-    
-    private List<Integer> getPeopleList(int[] people){
-        List<Integer> list = new ArrayList<>();
-        
-        for (int n : people) {
-            list.add(n);
-        }
-        
-        return list;
+
+        return boats;
     }
 }
